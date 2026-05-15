@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSite | Alergia e Imunologia</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS para Animações -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --tiffany: #5BC0BE;
+            --tiffany-dark: #3A9694;
+            --navy: #1C2541;
+            --navy-light: #3A506B;
+            --ice: #F1F5F9; 
+            --text: #4A5568;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text); line-height: 1.6; background-color: var(--white); overflow-x: hidden; }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--navy); 
+            padding: 12px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo img { height: 50px; }
+        
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav ul li a { 
+            text-decoration: none; 
+            color: rgba(255,255,255,0.85); 
+            font-weight: 500; 
+            font-size: 0.85rem; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+        nav ul li a:hover { color: var(--tiffany); }
+
+        .btn-cta { 
+            background: var(--tiffany);
+            color: var(--navy); 
+            padding: 12px 25px; 
+            border-radius: 8px;
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: var(--transition);
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-cta:hover { background: var(--white); transform: translateY(-2px); }
+
+        /* --- HERO --- */
+        .hero {
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #e2e8f0 0%, var(--ice) 100%);
+            min-height: 85vh;
+            gap: 40px;
+        }
+        .hero-text { flex: 1; }
+        .hero-text span.tag { 
+            color: var(--tiffany-dark);
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-left: 3px solid var(--tiffany);
+            padding-left: 10px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .hero-text h1 { 
+            font-family: 'Montserrat', sans-serif; 
+            font-size: 3.5rem; 
+            color: var(--navy); 
+            line-height: 1.1; 
+            margin-bottom: 25px; 
+        }
+        .hero-text h1 span { color: var(--tiffany); }
+        .hero-text p { font-size: 1.1rem; margin-bottom: 40px; color: var(--navy-light); max-width: 500px; }
+
+        .hero-img { flex: 1; text-align: right; position: relative; }
+        .hero-img img { 
+            width: 100%; 
+            max-width: 550px;
+            border-radius: 40px 150px 40px 40px; 
+            box-shadow: -20px 20px 0px var(--tiffany);
+        }
+
+        /* --- ESPECIALIDADES --- */
+        .section-padding { padding: 100px 8%; }
+        .bg-alt { background-color: var(--ice); }
+
+        .center-title { text-align: center; margin-bottom: 60px; }
+        .center-title h2 { font-family: 'Montserrat', sans-serif; font-size: 2.5rem; color: var(--navy); }
+        .center-title .line { width: 50px; height: 4px; background: var(--tiffany); margin: 15px auto; }
+
+        .grid-diseases { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .disease-card { 
+            background: var(--white); 
+            padding: 40px; 
+            border-radius: 20px; 
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+            text-decoration: none;
+            color: inherit;
+        }
+        .disease-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05); 
+            border-bottom: 4px solid var(--tiffany);
+        }
+        .disease-card i { font-size: 2rem; color: var(--tiffany); margin-bottom: 20px; display: block;}
+        .disease-card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 15px; }
+
+        /* --- DETALHES --- */
+        .detail-area { padding: 80px 8%; border-top: 1px solid rgba(0,0,0,0.05); overflow: hidden; }
+        .detail-grid { display: flex; gap: 50px; align-items: center; }
+        .detail-grid.reverse { flex-direction: row-reverse; }
+        .detail-info { flex: 1; }
+        .detail-info h2 { font-family: 'Montserrat', sans-serif; font-size: 2.2rem; color: var(--navy); margin-bottom: 20px; }
+        .detail-info p { margin-bottom: 20px; }
+        .detail-info ul { list-style: none; margin-bottom: 30px; }
+        .detail-info ul li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .detail-info ul li i { color: var(--tiffany); font-size: 0.9rem; }
+        .detail-media { flex: 0.8; }
+        .detail-media img { width: 100%; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        /* --- EXAMES --- */
+        .exames-wrapper { 
+            background: var(--navy); 
+            border-radius: 30px; 
+            padding: 60px;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            color: white;
+        }
+        .exames-text h2 { font-family: 'Montserrat', sans-serif; font-size: 2.5rem; margin-bottom: 30px; }
+        .exames-list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .exame-item { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; transition: var(--transition); }
+        .exame-item:hover { background: rgba(255,255,255,0.1); }
+        .exame-item h4 { color: var(--tiffany); margin-bottom: 5px; }
+        .exame-item p { font-size: 0.85rem; opacity: 0.7; }
+
+        /* --- FOOTER --- */
+        footer { background: #0B132B; color: white; padding: 80px 8% 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-grid h4 { margin-bottom: 20px; font-size: 1rem; color: var(--tiffany); }
+        .footer-grid p, .footer-grid a { color: #94A3B8; text-decoration: none; font-size: 0.85rem; margin-bottom: 10px; display: block; }
+
+        .wa-float { 
+            position: fixed; bottom: 30px; right: 30px; 
+            background: #25D366; width: 60px; height: 60px; 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 28px; color: white; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 3000;
+            transition: var(--transition);
+        }
+        .wa-float:hover { transform: scale(1.1); }
+
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 40px; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-img { text-align: center; order: -1; }
+            .exames-wrapper { flex-direction: column; padding: 30px; }
+            .exames-list { grid-template-columns: 1fr; }
+            .detail-grid, .detail-grid.reverse { flex-direction: column; text-align: center; }
+            header { padding: 15px 5%; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="https://imii.cl/wp-content/uploads/2024/03/cropped-favicon.png" alt="Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#especialidades">Tratamentos</a></li>
+                <li><a href="#exames">Exames</a></li>
+                <li><a href="#footer">Contato</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/5511111111" class="btn-cta">Marcar Consulta</a>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-text" data-aos="fade-right" data-aos-duration="1200">
+                <span class="tag">Atendimento Premium</span>
+                <h1>Sua Imunidade em <span>Boas Mãos.</span></h1>
+                <p>Especialista em alergias complexas e doenças do sistema imune, unindo tecnologia de diagnóstico com um olhar humano.</p>
+                <div style="display: flex; gap: 15px; justify-content: inherit;">
+                    <a href="#especialidades" class="btn-cta" style="padding: 15px 35px;">Ver Tratamentos</a>
+                </div>
+            </div>
+            <div class="hero-img" data-aos="zoom-in-up" data-aos-duration="1200" data-aos-delay="200">
+                <img src="https://clinicapaulistadealergia.com.br/wp-content/uploads/2023/06/profissional-saude-.png" alt="Especialista">
+            </div>
+        </section>
+
+        <!-- ESPECIALIDADES -->
+        <section class="section-padding bg-alt" id="especialidades">
+            <div class="center-title" data-aos="fade-up">
+                <h2>Especialidades Médicas</h2>
+                <div class="line"></div>
+                <p>Tratamentos baseados em evidências para sua qualidade de vida.</p>
+            </div>
+
+            <div class="grid-diseases">
+                <a href="#detalhe-asma" class="disease-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-wind"></i>
+                    <h3>Asma Brônquica</h3>
+                    <p>Controle avançado para pacientes adultos e pediátricos.</p>
+                </a>
+                <a href="#detalhe-rinite" class="disease-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-viruses"></i>
+                    <h3>Rinite Alérgica</h3>
+                    <p>Imunoterapia específica para dessensibilização a alérgenos.</p>
+                </a>
+                <a href="#detalhe-urticaria" class="disease-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-hand-dots"></i>
+                    <h3>Urticárias</h3>
+                    <p>Investigação de causas crônicas e controle de sintomas na pele.</p>
+                </a>
+                <a href="#detalhe-imuno" class="disease-card" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-shield-virus"></i>
+                    <h3>Imunodeficiências</h3>
+                    <p>Acompanhamento de pacientes com infecções de repetição.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- ASMA -->
+        <section class="detail-area" id="detalhe-asma">
+            <div class="detail-grid">
+                <div class="detail-info" data-aos="fade-right">
+                    <h2>Asma Brônquica</h2>
+                    <p>A asma é uma doença inflamatória crônica das vias aéreas que causa estreitamento dos brônquios, dificultando a passagem do ar.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> <strong>Sintomas:</strong> Falta de ar, chiado no peito e tosse.</li>
+                        <li><i class="fas fa-check"></i> <strong>Gatilhos:</strong> Ácaros, mofo e mudanças de temperatura.</li>
+                        <li><i class="fas fa-check"></i> <strong>Tratamento:</strong> Plano de ação personalizado e controle contínuo.</li>
+                    </ul>
+                    <a href="https://wa.me/5511111111" class="btn-cta">Saber Mais</a>
+                </div>
+                <div class="detail-media" data-aos="fade-left">
+                    <img src="https://blogfisioterapia.com.br/wp-content/uploads/2020/05/tratamento-de-asma-br%C3%B4nquica.jpg" alt="Asma">
+                </div>
+            </div>
+        </section>
+
+        <!-- RINITE -->
+        <section class="detail-area bg-alt" id="detalhe-rinite">
+            <div class="detail-grid reverse">
+                <div class="detail-info" data-aos="fade-left">
+                    <h2>Rinite Alérgica</h2>
+                    <p>A rinite alérgica é a inflamação da mucosa nasal, afetando o sono e o rendimento diário.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> <strong>Sintomas:</strong> Crises de espirros, coriza e coceira ocular.</li>
+                        <li><i class="fas fa-check"></i> <strong>Complicações:</strong> Risco de sinusites e agravamento da asma.</li>
+                        <li><i class="fas fa-check"></i> <strong>Soluções:</strong> Imunoterapia e controle ambiental.</li>
+                    </ul>
+                    <a href="https://wa.me/5511111111" class="btn-cta">Saber Mais</a>
+                </div>
+                <div class="detail-media" data-aos="fade-right">
+                    <img src="https://www.crf-al.org.br/app/uploads/2023/06/rinitealrgicaheader1.jpg" alt="Rinite">
+                </div>
+            </div>
+        </section>
+
+        <!-- URTICÁRIA -->
+        <section class="detail-area" id="detalhe-urticaria">
+            <div class="detail-grid">
+                <div class="detail-info" data-aos="fade-right">
+                    <h2>Urticárias</h2>
+                    <p>Caracterizada por vergões vermelhos que coçam intensamente, podendo ser aguda ou crônica.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> <strong>Manifestações:</strong> Placas que mudam de local no corpo.</li>
+                        <li><i class="fas fa-check"></i> <strong>Angioedema:</strong> Inchaço em lábios e pálpebras.</li>
+                        <li><i class="fas fa-check"></i> <strong>Investigação:</strong> Diagnóstico para causas autoimunes ou físicas.</li>
+                    </ul>
+                    <a href="https://wa.me/55111111111" class="btn-cta">Saber Mais</a>
+                </div>
+                <div class="detail-media" data-aos="fade-left">
+                    <img src="https://www.leti.com/dermipedia/wp-content/uploads/2021/04/AdobeStock_212603102-1920x1024.jpeg" alt="Urticária">
+                </div>
+            </div>
+        </section>
+
+        <!-- IMUNO -->
+        <section class="detail-area bg-alt" id="detalhe-imuno">
+            <div class="detail-grid reverse">
+                <div class="detail-info" data-aos="fade-left">
+                    <h2>Imunodeficiências</h2>
+                    <p>Ocorre quando o sistema de defesa é incapaz de combater infecções de forma eficaz.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> <strong>Sinais:</strong> Infecções de repetição (pneumonias, sinusites).</li>
+                        <li><i class="fas fa-check"></i> <strong>Cuidado:</strong> Importância do diagnóstico precoce.</li>
+                        <li><i class="fas fa-check"></i> <strong>Tratamento:</strong> Imunomodulação e suporte especializado.</li>
+                    </ul>
+                    <a href="https://wa.me/55111111111" class="btn-cta">Saber Mais</a>
+                </div>
+                <div class="detail-media" data-aos="fade-right">
+                    <img src="https://www.clinicacroce.com.br/wp-content/uploads/2024/04/imunodeficiencias-primarias-2.jpg" alt="Imunodeficiência">
+                </div>
+            </div>
+        </section>
+
+        <!-- EXAMES -->
+        <section class="section-padding" id="exames">
+            <div class="exames-wrapper" data-aos="zoom-in" data-aos-duration="1000">
+                <div style="flex: 1;">
+                    <h2 style="font-family: 'Montserrat'; font-size: 2.5rem; margin-bottom: 30px;">Exames e <span style="color: var(--tiffany);">Testes</span></h2>
+                    <div class="exames-list">
+                        <div class="exame-item">
+                            <h4>Prick Test</h4>
+                            <p>Teste cutâneo rápido para inalantes e alimentos.</p>
+                        </div>
+                        <div class="exame-item">
+                            <h4>Patch Test</h4>
+                            <p>Bateria de testes para alergias de contato.</p>
+                        </div>
+                        <div class="exame-item">
+                            <h4>Espirometria</h4>
+                            <p>Avaliação completa da função pulmonar.</p>
+                        </div>
+                        <div class="exame-item">
+                            <h4>Imunoterapia</h4>
+                            <p>Aplicação de vacinas personalizadas para alergias.</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex: 0.8;" class="detail-media">
+                    <img src="https://www.dralergia.com.br/wp-content/uploads/2019/09/testes-de-alergia.jpg" alt="Testes">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>Clínica</h4>
+                <p>Cuidado especializado em Alergia e Imunologia com foco no bem-estar integral do paciente.</p>
+            </div>
+            <div>
+                <h4>Navegação</h4>
+                <a href="#home">Início</a>
+                <a href="#especialidades">Especialidades</a>
+                <a href="#exames">Exames</a>
+            </div>
+            <div>
+                <h4>Contato</h4>
+                <p><i class="fas fa-map-marker-alt"></i> São José do Rio Preto, SP</p>
+                <p><i class="fas fa-envelope"></i> contato@lisboa.dev</p>
+                <div style="margin-top: 15px;">
+                    <a href="https://wa.me/551111111" class="btn-cta">Agendar Agora</a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 50px; font-size: 0.75rem; opacity: 0.5;">
+            &copy; 2026 Clínica de Alergia e Imunologia. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/551111111111" class="wa-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicialização das animações
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 120,
+            easing: 'ease-out-quart'
+        });
+    </script>
+
+</body>
+</html>
